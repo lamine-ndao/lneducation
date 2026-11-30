@@ -5237,5 +5237,28 @@ pdfDrop.addEventListener('drop', (e) => {
 renderPdfList();
 </script>
 
+<script>
+/* === Statistiques de visites (GoatCounter, gratuit, sans cookie) ===
+   1) Créer un compte sur https://www.goatcounter.com  (ex. code « lneducation » -> lneducation.goatcounter.com)
+   2) Mettre ce code ci-dessous. Tant que la valeur est vide, rien n'est chargé. */
+const STATS_CODE = 'lneducation';
+(function(){
+  if(!STATS_CODE) return;
+  window.goatcounter = { no_onload: false };
+  const s = document.createElement('script');
+  s.async = true;
+  s.dataset.goatcounter = 'https://' + STATS_CODE + '.goatcounter.com/count';
+  s.src = 'https://gc.zgo.at/count.js';
+  document.head.appendChild(s);
+  // Chaque « page » du site (navigation interne) est comptée comme une page vue
+  const _show = window.showPage;
+  if(typeof _show === 'function'){
+    window.showPage = function(id){
+      _show(id);
+      try{ if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: '/' + id, title: id }); }catch(e){}
+    };
+  }
+})();
+</script>
 </body>
 </html>
