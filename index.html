@@ -4080,6 +4080,16 @@ const documents = [
   { category: "devoirs", level: "Terminale", subject: "Philosophie", filiere: "L", title: 'Méthode — Dissertation', file: "documents/devoirs/Philo_Methode_Dissertation.pdf" },
   { category: "devoirs", level: "Terminale", subject: "Philosophie", filiere: "L", title: 'Méthode — Commentaire', file: "documents/devoirs/Philo_Methode_Commentaire.pdf" },
   { category: "devoirs", level: "Terminale", subject: "Philosophie", filiere: "L", title: 'Méthode — Étude d\'œuvre', file: "documents/devoirs/Philo_Methode_Etude_Oeuvre.pdf" },
+  { category: "devoirs", level: "Première", subject: "Physique-Chimie", series: "S2", type: "devoir", subtype: "devoir1", title: 'Anne Marie Javouhey — Devoir standard n°1 (1re S2)', file: "documents/devoirs/Devoir_Standard1_PC_1S2_Anne_Marie_Javouhey.pdf", correction: "documents/devoirs/Corrige_Devoir_Standard1_PC_1S2_Anne_Marie_Javouhey.pdf" },
+  { category: "devoirs", level: "Première", subject: "Économie", filiere: "L", type: "devoir", subtype: "devoir1", title: 'Économie générale — Dakar Edu (1re L2)', file: "documents/devoirs/Devoir1_S1_Economie_1L2_Dakar_Edu.pdf", correction: "documents/devoirs/Corrige_Devoir1_S1_Economie_1L2_Dakar_Edu.pdf" },
+  { category: "devoirs", level: "Première", subject: "Histoire-Géographie", series: "S1", part: "Géographie", type: "devoir", subtype: "devoir1", title: 'Géographie — Dakar Edu Point E (1re S1)', file: "documents/devoirs/Devoir1_S1_Geographie_1S1_Dakar_Edu_PointE.pdf", correction: "documents/devoirs/Corrige_Devoir1_S1_Geographie_1S1_Dakar_Edu_PointE.pdf" },
+  { category: "devoirs", level: "Première", subject: "Mathématiques", filiere: "L", type: "devoir", subtype: "devoir1", title: 'Second degré et polynômes (1re L)', file: "documents/devoirs/Devoir_Maths_1L_Second_Degre_Polynomes.pdf", correction: "documents/devoirs/Corrige_Devoir_Maths_1L_Second_Degre_Polynomes.pdf" },
+  { category: "devoirs", level: "Première", subject: "Physique-Chimie", series: "S2", type: "devoir", subtype: "devoir1", title: 'Dakar Edu, M. Niang — Sciences physiques (1re S2)', file: "documents/devoirs/Devoir1_S1_PC_1S2_Dakar_Edu_M_Niang.pdf", correction: "documents/devoirs/Corrige_Devoir1_S1_PC_1S2_Dakar_Edu_M_Niang.pdf" },
+  { category: "devoirs", level: "Première", subject: "Mathématiques", series: "S2", type: "devoir", subtype: "devoir1", title: 'Dakar Edu, M. Seck (1re S2)', file: "documents/devoirs/Devoir1_S1_Maths_1S2_Dakar_Edu_M_Seck.pdf", correction: "documents/devoirs/Corrige_Devoir1_S1_Maths_1S2_Dakar_Edu_M_Seck.pdf" },
+  { category: "devoirs", level: "Première", subject: "Mathématiques", series: "S2", type: "devoir", subtype: "devoir1", title: 'Anne Marie Javouhey, M. Baholome et M. Manga (1re S2)', file: "documents/devoirs/Devoir1_S1_Maths_1S2_Anne_Marie_Javouhey.pdf", correction: "documents/devoirs/Corrige_Devoir1_S1_Maths_1S2_Anne_Marie_Javouhey.pdf" },
+  { category: "devoirs", level: "Première", subject: "Mathématiques", type: "devoir", subtype: "autres", title: 'Série Sigma Cap — Équations, inéquations, systèmes (1re S)', file: "documents/devoirs/Serie_Sigma_Cap_1S_Equations_Inequations_Systemes.pdf", correction: "documents/devoirs/Corrige_Serie_Sigma_Cap_1S_Equations_Inequations_Systemes.pdf" },
+  { category: "devoirs", level: "Première", subject: "Mathématiques", series: "S1", type: "composition", title: 'Composition du 1er semestre — Anne Marie Javouhey (2024, 1re S1)', file: "documents/devoirs/Composition_S1_Maths_1S1_Anne_Marie_Javouhey_2024.pdf", correction: "documents/devoirs/Corrige_Composition_S1_Maths_1S1_Anne_Marie_Javouhey_2024.pdf" },
+  { category: "devoirs", level: "Première", subject: "Physique-Chimie", series: "S1", type: "devoir", subtype: "devoir1", title: 'DS n°1 — Lycée Lamine Gueye, M. Gueye (1re S1)', file: "documents/devoirs/DS1_PC_1S1_Lycee_Lamine_Gueye.pdf", correction: "documents/devoirs/Corrige_DS1_PC_1S1_Lycee_Lamine_Gueye.pdf" },
 ];
 
 const docIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>';
@@ -4667,7 +4677,7 @@ const collegeLyceeLevels = [
   }},
   {num:"1re", name:"Première", subjects:["Mathématiques","Physique-Chimie","SVT"], hasSeries:true, hasFiliere:true, filieres:{
     S: { subjects:["Mathématiques","Physique-Chimie","SVT","Histoire-Géographie"], hasSeries:true },
-    L: { subjects:["Mathématiques","Physique-Chimie","Histoire-Géographie","Anglais","Français","Philosophie"] },
+    L: { subjects:["Mathématiques","Physique-Chimie","Histoire-Géographie","Anglais","Français","Philosophie","Économie"] },
     STEG: { subjects:["Comptabilité","Économie","Mathématiques Générales","Mathématiques Financières"] },
   }},
   {num:"Tle", name:"Terminale", subjects:["Mathématiques","Physique-Chimie","SVT"], hasSeries:true, hasFiliere:true, filieres:{
