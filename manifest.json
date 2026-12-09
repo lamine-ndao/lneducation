@@ -31,5 +31,31 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Assistant lneducation.chat",
+      "short_name": "Assistant",
+      "description": "Exercices corrigés, concours, culture générale",
+      "url": "./#chat",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Rechercher un document",
+      "short_name": "Recherche",
+      "description": "Trouver un TD, un devoir, un résumé",
+      "url": "./#recherche",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }
