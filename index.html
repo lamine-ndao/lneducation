@@ -645,6 +645,40 @@
   .promo-ia .pgo{ background:var(--gold); color:var(--ink); font-weight:800; font-size:.88rem; padding:10px 16px; border-radius:999px; }
   .home-card.hot{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,162,39,.28); position:relative; }
   .home-card.hot::before{ content:"Nouveau"; position:absolute; top:10px; right:10px; background:var(--gold); color:var(--ink); font-size:.66rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:3px 8px; border-radius:999px; }
+
+  /* FICHE DE RÉPONSE aux couleurs LN_Education (publicité + partage) */
+  .chat-msg{ flex-shrink:0; }
+  .chat-msg.bot.fiche{ width:100%; max-width:100%; padding:0; overflow:hidden; border:2px solid var(--ink); border-radius:14px; position:relative; }
+  .fiche-head{ text-align:center; padding:12px 14px 8px; border-bottom:2px solid var(--ink); background:#fff; display:flex; align-items:center; justify-content:center; gap:12px; }
+  .fiche-head img{ height:46px; width:auto; flex-shrink:0; }
+  .fiche-head .ft{ line-height:1.25; }
+  .fiche-head .fn{ font-family:'Fraunces',serif; font-weight:700; font-size:1.2rem; letter-spacing:.02em; color:#111; }
+  .fiche-head .fs{ font-size:.72rem; font-weight:700; color:#222; }
+  .fiche-head .fc{ display:inline-block; margin-top:4px; border:1.5px solid var(--ink); border-radius:6px; padding:2px 8px; font-size:.7rem; font-weight:700; }
+  .fiche-head .fw{ font-size:.7rem; font-weight:700; margin-top:3px; }
+  .fiche-title{ margin:12px 14px 4px; border:3px double var(--ink); background:#f4f6fb; text-align:center; padding:8px 10px; }
+  .fiche-title b{ display:block; font-family:'Fraunces',serif; font-size:1.05rem; color:var(--ink); text-transform:uppercase; letter-spacing:.02em; }
+  .fiche-title span{ font-size:.78rem; font-weight:700; color:#333; }
+  .fiche-body{ padding:6px 16px 4px; position:relative; z-index:1; }
+  .fiche-body blockquote{ margin:10px 0; padding:8px 12px; border:1.5px solid var(--ink); border-radius:6px; background:#eef3fb; }
+  .fiche-body blockquote p{ margin:3px 0; }
+  .fiche-body h4{ color:var(--ink); border-bottom:2px solid var(--gold); padding-bottom:2px; }
+  .fiche::before{ content:"LN_EDUCATION"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-30deg); font:700 clamp(36px,9vw,84px) 'Fraunces',serif; color:rgba(13,51,108,.05); letter-spacing:.08em; pointer-events:none; white-space:nowrap; z-index:0; }
+  .fiche-foot{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:8px; padding:8px 14px; border-top:2px solid var(--ink); background:#fff; font-size:.72rem; font-weight:700; position:relative; z-index:1; }
+  .fiche-foot .fb{ font-family:'Fraunces',serif; font-size:.85rem; }
+  .fiche .chat-tools{ padding:0 14px 12px; flex-wrap:wrap; position:relative; z-index:1; }
+  .fiche .chat-tools .wa{ background:#25D366; color:#fff; border-color:#25D366; font-weight:700; }
+  @media print{
+    body.printing > *{ display:none !important; }
+    body.printing .fiche.print-me{ display:block !important; position:static; width:100%; max-width:none; margin:0; border:2px solid #0D336C; }
+    body.printing .fiche.print-me .chat-tools{ display:none; }
+    body.printing .fiche.print-me .fiche-foot{ page-break-inside:avoid; }
+    body.printing .page, body.printing main{ display:none !important; }
+    body.printing .fiche-holder{ display:block !important; }
+    @page{ margin:14mm; }
+  }
+  .about-list{ margin:6px 0 10px; padding-left:20px; line-height:1.65; } .about-list li{ margin:6px 0; }
+  .stat-row{ flex-wrap:wrap; }
 </style>
 </head>
 <body>
@@ -1274,18 +1308,32 @@
       <div>
         <div class="about-quote">« Chaque copie corrigée est une leçon. On préfère les élèves qui comprennent leurs erreurs à ceux qui les évitent. »</div>
         <div class="stat-row">
+          <div><div class="n">3100+</div><div class="l">documents gratuits<br>TD, devoirs, résumés, concours</div></div>
           <div><div class="n">13</div><div class="l">niveaux couverts<br>du Primaire à la Terminale</div></div>
-          <div><div class="n">3</div><div class="l">cycles accompagnés<br>Primaire, Collège, Lycée</div></div>
+          <div><div class="n">IA</div><div class="l">assistant lneducation.chat<br>exercices corrigés, 24h/24</div></div>
         </div>
       </div>
       <div class="about-body">
-        <p><strong>LN_Education</strong> accompagne les élèves sénégalais du Primaire à la Terminale : livres d'annales, cours particuliers, travaux dirigés, devoirs, résumés de cours et préparation aux examens et concours. Chaque support est construit à partir de sujets réels, vérifiés et corrigés pas à pas, pour que l'élève comprenne la méthode — pas seulement la réponse.</p>
-        <p>Que ce soit pour poser les premières bases dès la CI, décrocher le BFEM ou réussir le Baccalauréat, l'objectif reste le même : rendre les contenus officiels vraiment utiles, avec des corrections claires et un accompagnement humain à chaque étape.</p>
-        <p>Ce site a été pensé pour une raison simple : beaucoup d'élèves perdent un temps précieux à chercher un TD, un ancien sujet ou une fiche de révision, éparpillés entre des photocopies, des groupes WhatsApp et des cahiers de camarades. LN_Education rassemble tout ça au même endroit, classé par niveau et par matière, pour que chaque élève passe moins de temps à chercher et plus de temps à s'entraîner — et finisse par mieux performer, avec méthode et confiance.</p>
+        <p><strong>LN_Education</strong> accompagne les élèves sénégalais du Primaire à la Terminale : livres d'annales corrigées, cours à domicile et en ligne, travaux dirigés, devoirs, résumés de cours et préparation aux examens (BFEM, BAC) et aux concours.</p>
+        <p>Chaque support est construit à partir de sujets réels, vérifiés et corrigés pas à pas, pour que l'élève comprenne la méthode — pas seulement la réponse.</p>
+        <p>Ce site rassemble tout au même endroit, classé par niveau et par matière, pour que chaque élève passe moins de temps à chercher et plus de temps à s'entraîner :</p>
+        <ul class="about-list">
+          <li><strong>Une bibliothèque de PDF</strong> : TD, devoirs, résumés et sujets de concours, avec les corrections, à ouvrir ou télécharger gratuitement.</li>
+          <li><strong>Une recherche instantanée</strong> : tape un mot (« suites TS2 », « devoir physique 3e », « BFEM ») dans la barre en haut pour trouver le bon document.</li>
+          <li><strong>lneducation.chat</strong>, l'assistant IA : il crée des exercices pour tous les niveaux avec corrigé, prépare les concours nationaux et internationaux, répond aux questions de culture générale, et peut te renvoyer vers le document du site.</li>
+          <li><strong>Une application à installer</strong> sur ton téléphone : accès rapide, documents consultés disponibles hors connexion.</li>
+          <li><strong>Des livres</strong> à commander directement depuis le site.</li>
+        </ul>
+        <button class="promo-ia" type="button" data-page="chat" style="margin:14px 0 0;max-width:none;width:100%">
+          <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></span>
+          <span class="pt"><b>Essaie lneducation.chat</b><span>Demande un exercice, un quiz ou un sujet de concours.</span></span>
+          <span class="pgo">Ouvrir</span>
+        </button>
         <div class="contact-block">
           <div class="label">Contact</div>
           <div class="num">78 375 14 87</div>
-          <div class="loc">Sénégal</div>
+          <div class="loc">Cours à domicile : Dakar, Nioro du Rip, Tambacounda et Thiès.<br>Partout ailleurs : cours en ligne et livres d'exercices corrigés.</div>
+          <div class="loc" style="margin-top:8px"><a href="https://wa.me/221783751487" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Écrire sur WhatsApp</a> · www.lneducation.sn</div>
         </div>
         <p style="margin-top:18px;"><button class="back-btn" data-page="mes-pdf" style="padding:9px 16px; font-size:0.85rem;">Espace admin — Mes PDF</button></p>
       </div>
@@ -5910,7 +5958,8 @@ const CHAT_API_URL = 'https://lneducation-chat.mamadou-lamine-ndao.workers.dev';
     const inl = s => s.replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g, (m, t, u) => okUrl(u.replace(/&amp;/g,'&')) ? '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + t + '</a>' : t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*(?!\s)([^*\n]+?)\*/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
     for(const ln of lines){
       let m;
-      if((m = /^\s{0,3}#{1,4}\s+(.*)$/.exec(ln))){ close(); out += '<h4>' + inl(m[1]) + '</h4>'; }
+      if((m = /^\s{0,3}&gt;\s?(.*)$/.exec(ln))){ close(); out += '<blockquote><p>' + inl(m[1]) + '</p></blockquote>'; }
+      else if((m = /^\s{0,3}#{1,4}\s+(.*)$/.exec(ln))){ close(); out += '<h4>' + inl(m[1]) + '</h4>'; }
       else if((m = /^\s*[-*•]\s+(.*)$/.exec(ln))){ if(list !== 'ul'){ close(); out += '<ul>'; list = 'ul'; } out += '<li>' + inl(m[1]) + '</li>'; }
       else if((m = /^\s*\d+[.)]\s+(.*)$/.exec(ln))){ if(list !== 'ol'){ close(); out += '<ol>'; list = 'ol'; } out += '<li>' + inl(m[1]) + '</li>'; }
       else if(!ln.trim()){ close(); }
@@ -5938,15 +5987,38 @@ const CHAT_API_URL = 'https://lneducation-chat.mamadou-lamine-ndao.workers.dev';
   }
   function scroll(){ log.scrollTop = log.scrollHeight; }
   function addUser(t){ const d = document.createElement('div'); d.className = 'chat-msg user'; d.textContent = t; log.appendChild(d); scroll(); }
-  function addBot(t, isErr, sources){
-    const d = document.createElement('div'); d.className = 'chat-msg bot' + (isErr ? ' err' : '');
+  const SIGN = '\n\n— LN_Education · Cours à domicile et en ligne : 78 375 14 87 · www.lneducation.sn · Assistant IA : lneducation.chat';
+  function addBot(t, isErr, sources, plain){
+    const d = document.createElement('div'); d.className = 'chat-msg bot' + (isErr ? ' err' : '') + ((isErr || plain) ? '' : ' fiche');
     if(isErr){ d.textContent = t; }
     else {
-      d.innerHTML = md(t);
+      let body = md(t);
+      let inner = body, title = '';
+      if(!plain){
+        const hm = /<h4>(.*?)<\/h4>/.exec(body);
+        title = hm ? hm[1].replace(/<[^>]+>/g,'') : '';
+        if(hm && body.indexOf(hm[0]) < 40) body = body.replace(hm[0], '');
+        const logo = (document.querySelector('.brand img') || {}).src || '';
+        const sub = [selN && selN.value, selS && selS.value].filter(v => v && !/^(auto|tous|—|-)/i.test(v)).join(' · ');
+        inner = '<div class="fiche-head">' + (logo ? '<img src="' + logo + '" alt="">' : '') + '<div class="ft"><div class="fn">LN_EDUCATION</div><div class="fs">Annales · Travaux dirigés · Cours de soutien</div><div class="fc">Cours à domicile et Cours en Ligne &nbsp; 78 375 14 87</div><div class="fw">www.lneducation.sn</div></div></div>'
+          + '<div class="fiche-title"><b>' + (title ? esc(title) : 'Réponse de lneducation.chat') + '</b><span>' + (sub ? esc(sub) : 'Assistant IA de LN_Education') + '</span></div>'
+          + '<div class="fiche-body">' + body + '</div>';
+      }
+      d.innerHTML = inner;
       const tools = document.createElement('div'); tools.className = 'chat-tools';
       const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Copier';
-      b.onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = 'Copié ✓'; setTimeout(() => b.textContent = 'Copier', 1500); }).catch(() => {}); };
-      tools.appendChild(b); d.appendChild(tools);
+      const full = plain ? t : t + SIGN;
+      b.onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(full) : Promise.reject()).then(() => { b.textContent = 'Copié ✓'; setTimeout(() => b.textContent = 'Copier', 1500); }).catch(() => {}); };
+      tools.appendChild(b);
+      if(!plain){
+        const pb = document.createElement('button'); pb.type = 'button'; pb.textContent = 'PDF / Imprimer';
+        pb.onclick = () => { d.classList.add('print-me'); document.body.classList.add('printing'); const done = () => { d.classList.remove('print-me'); document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); }; window.addEventListener('afterprint', done); setTimeout(() => window.print(), 50); };
+        tools.appendChild(pb);
+        const wb = document.createElement('button'); wb.type = 'button'; wb.className = 'wa'; wb.textContent = 'Partager';
+        wb.onclick = () => { const msg = t.slice(0, 1500) + (t.length > 1500 ? '…' : '') + SIGN; if(navigator.share){ navigator.share({ title: 'LN_Education', text: msg, url: 'https://lneducation.sn' }).catch(() => {}); } else { window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank'); } };
+        tools.appendChild(wb);
+      }
+      d.appendChild(tools);
       if(sources && sources.length){
         const src = document.createElement('div'); src.style.cssText = 'margin-top:8px;font-size:12px;color:var(--ink-soft);';
         src.appendChild(document.createTextNode('Documents de la bibliothèque LN_Education : '));
@@ -5960,9 +6032,14 @@ const CHAT_API_URL = 'https://lneducation-chat.mamadou-lamine-ndao.workers.dev';
         });
         d.appendChild(src);
       }
+      if(!plain){
+        const ft = document.createElement('div'); ft.className = 'fiche-foot';
+        ft.innerHTML = '<span class="fb">LN_EDUCATION</span><span>Cours à domicile et Cours en Ligne &nbsp; 78 375 14 87</span><span>www.lneducation.sn</span>';
+        d.insertBefore(ft, tools);
+      }
       renderMath(d);
     }
-    log.appendChild(d); scroll();
+    log.appendChild(d); if(d.classList.contains('fiche')){ log.scrollTop = Math.max(0, d.offsetTop - 8); } else scroll();
   }
   function typing(on){
     let e = document.getElementById('chatTyping');
@@ -5973,7 +6050,7 @@ const CHAT_API_URL = 'https://lneducation-chat.mamadou-lamine-ndao.workers.dev';
     log.innerHTML = '';
     addBot(CHAT_API_URL
       ? "Bonjour ! Je suis **lneducation.chat**, l'assistant de LN_Education.\n\nJe peux créer des **exercices avec corrigé**, des **quiz**, des **sujets de concours** (ENSAE, ESP, EMS, FASTEF, ENA, concours internationaux…) et répondre à des questions de **culture générale**, pour tous les niveaux et toutes les séries.\n\nChoisis ton niveau ci-dessus (facultatif) puis écris ta demande."
-      : "L'assistant **lneducation.chat** sera bientôt disponible. Reviens très vite !");
+      : "L'assistant **lneducation.chat** sera bientôt disponible. Reviens très vite !", false, null, true);
     chips.style.display = '';
   }
   async function submit(text){
