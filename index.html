@@ -164,7 +164,7 @@
   .dl-b::after,
   .sm-close::after,
   .hlv::after{ content:""; position:absolute; inset:0; border-radius:inherit; padding:2.5px; pointer-events:none; z-index:3;
-    background:linear-gradient(110deg,var(--ink),var(--gold),var(--red),var(--gold),var(--ink)); background-size:300% 100%; animation:ringMove 3.5s linear infinite;
+    background:linear-gradient(110deg,#00853F,#FDEF42,#E31B23,#FDEF42,#00853F); background-size:300% 100%; animation:ringMove 3.5s linear infinite;
     -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
   .home-card.hot::before{ z-index:4; }
   @media (prefers-reduced-motion:reduce){ .home-card::after,
@@ -230,7 +230,7 @@
   .dd-list small{ font-size:.82rem; color:var(--ink-soft); line-height:1.35; }
 
   /* Liste déroulante dynamique */
-  .dd-btn{ position:relative; background:linear-gradient(#fff,#fff) padding-box, linear-gradient(110deg,var(--ink),var(--gold),var(--red),var(--ink)) border-box; border:2px solid transparent; background-size:100% 100%, 300% 100%; animation:ddBorder 5s linear infinite; }
+  .dd-btn{ position:relative; background:linear-gradient(#fff,#fff) padding-box, linear-gradient(110deg,#00853F,#FDEF42,#E31B23,#00853F) border-box; border:2px solid transparent; background-size:100% 100%, 300% 100%; animation:ddBorder 5s linear infinite; }
   @keyframes ddBorder{ to{ background-position:0 0, 300% 0; } }
   @keyframes ringMove{ from{ background-position:0% 0; } to{ background-position:300% 0; } }
   .dd-btn::before{ content:""; position:absolute; inset:0; border-radius:14px; background:linear-gradient(100deg,transparent 30%,rgba(201,162,39,.22) 50%,transparent 70%); background-size:250% 100%; animation:ddShine 3.2s ease-in-out infinite; pointer-events:none; }
@@ -288,7 +288,7 @@
   }
 
   /* cadre animé autour de la photo d'accueil */
-  .hero-frame{ position:relative; width:100%; max-width:920px; padding:5px; border-radius:22px; background:linear-gradient(110deg,var(--ink),var(--gold),var(--red),var(--gold),var(--ink)); background-size:300% 100%; animation:ringMove 3.5s linear infinite; box-shadow:0 30px 60px -20px rgba(20,33,61,0.45); overflow:hidden; }
+  .hero-frame{ position:relative; width:100%; max-width:920px; padding:5px; border-radius:22px; background:linear-gradient(110deg,#00853F,#FDEF42,#E31B23,#FDEF42,#00853F); background-size:300% 100%; animation:ringMove 3.5s linear infinite; box-shadow:0 30px 60px -20px rgba(20,33,61,0.45); overflow:hidden; }
   .hero-frame .hero-photo{ border-radius:17px; border:0; box-shadow:none; position:relative; z-index:1; }
   .hero-frame::after{ content:""; position:absolute; inset:5px; border-radius:17px; z-index:2; pointer-events:none; background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%); background-size:250% 100%; animation:ddShine 4s ease-in-out infinite; }
   @media (max-width:620px){ .hero-frame{ padding:4px; border-radius:16px; } .hero-frame .hero-photo{ border-radius:12px; } .hero-frame::after{ inset:4px; border-radius:12px; } }
