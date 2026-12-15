@@ -114,6 +114,16 @@
   .sm-foot{ margin:auto 0 0; padding:18px; font-size:.88rem; color:var(--ink-soft); text-align:center; }
   .dd-list li:not(.dd-go){ cursor:pointer !important; }
 
+
+  .dl-box{ margin:10px 14px 4px; border:1.5px dashed var(--gold); border-radius:12px; background:#fffdf5; padding:10px 12px; position:relative; z-index:1; }
+  .dl-h{ font-family:'Fraunces',serif; font-weight:700; color:var(--ink); font-size:.95rem; margin-bottom:6px; }
+  .dl-row{ display:flex; align-items:center; gap:8px; padding:6px 0; border-top:1px solid var(--line); flex-wrap:wrap; }
+  .dl-row:first-of-type{ border-top:0; }
+  .dl-t{ flex:1 1 180px; font-size:.86rem; color:var(--ink); font-weight:600; }
+  .dl-b{ background:var(--ink); color:#fff !important; text-decoration:none !important; border-bottom:0 !important; font-weight:700; font-size:.8rem; padding:7px 12px; border-radius:8px; white-space:nowrap; }
+  .dl-b.c{ background:var(--gold); color:var(--ink) !important; }
+  @media print{ .dl-box{ display:none; } }
+
   /* PAGE ROUTER */
   .page{ display:none; }
   .page.active{ display:block; animation:fadeIn 0.25s ease; }
@@ -5965,6 +5975,7 @@ const STATS_CODE = 'lneducation';
     });
     return index;
   }
+  window.LNdocs={build:build,norm:norm,expand:expand,cat:CAT};
   function search(q){
     const toks=norm(q).split(' ').filter(Boolean).map(expand).join(' ').split(' ').filter(Boolean);
     if(!toks.length) return [];
@@ -6070,8 +6081,8 @@ const CHAT_API_URL = 'https://lneducation-chat.mamadou-lamine-ndao.workers.dev';
     t = esc(t);
     const lines = t.split('\n'); let out = '', list = null;
     const close = () => { if(list){ out += '</' + list + '>'; list = null; } };
-    const okUrl = u => /^https:\/\/(lamine-ndao\.github\.io|lneducation\.sn|www\.lneducation\.sn)\//.test(u);
-    const inl = s => s.replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g, (m, t, u) => okUrl(u.replace(/&amp;/g,'&')) ? '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + t + '</a>' : t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*(?!\s)([^*\n]+?)\*/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
+    const okUrl = u => /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(u);
+    const inl = s => s.replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g, (m, t, u) => okUrl(u.replace(/&amp;/g,'&')) ? '<a href="' + u + '" target="_blank" rel="noopener noreferrer nofollow">' + t + '</a>' : t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*(?!\s)([^*\n]+?)\*/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
     for(const ln of lines){
       let m;
       if((m = /^\s{0,3}&gt;\s?(.*)$/.exec(ln))){ close(); out += '<blockquote><p>' + inl(m[1]) + '</p></blockquote>'; }
@@ -6104,7 +6115,7 @@ const CHAT_API_URL = 'https://lneducation-chat.mamadou-lamine-ndao.workers.dev';
   function scroll(){ log.scrollTop = log.scrollHeight; }
   function addUser(t){ const d = document.createElement('div'); d.className = 'chat-msg user'; d.textContent = t; log.appendChild(d); scroll(); }
   const SIGN = '\n\n— LN_Education · Cours à domicile et en ligne : 78 375 14 87 · www.lneducation.sn · Assistant IA : lneducation.chat';
-  function addBot(t, isErr, sources, plain){
+  function addBot(t, isErr, sources, plain, docs){
     const d = document.createElement('div'); d.className = 'chat-msg bot' + (isErr ? ' err' : '') + ((isErr || plain) ? '' : ' fiche');
     if(isErr){ d.textContent = t; }
     else {
@@ -6148,6 +6159,18 @@ const CHAT_API_URL = 'https://lneducation-chat.mamadou-lamine-ndao.workers.dev';
         });
         d.appendChild(src);
       }
+      if(docs && docs.length){
+        const box = document.createElement('div'); box.className = 'dl-box';
+        const h = document.createElement('div'); h.className = 'dl-h'; h.textContent = 'Documents du site à télécharger'; box.appendChild(h);
+        docs.slice(0, 6).forEach(dd => {
+          const row = document.createElement('div'); row.className = 'dl-row';
+          const nm = document.createElement('span'); nm.className = 'dl-t'; nm.textContent = dd.title; row.appendChild(nm);
+          const a1 = document.createElement('a'); a1.href = docUrl(dd.file); a1.target = '_blank'; a1.rel = 'noopener'; a1.textContent = dd.correction ? 'Énoncé' : 'Télécharger'; a1.className = 'dl-b'; row.appendChild(a1);
+          if(dd.correction){ const a2 = document.createElement('a'); a2.href = docUrl(dd.correction); a2.target = '_blank'; a2.rel = 'noopener'; a2.textContent = 'Corrigé'; a2.className = 'dl-b c'; row.appendChild(a2); }
+          box.appendChild(row);
+        });
+        d.appendChild(box);
+      }
       if(!plain){
         const ft = document.createElement('div'); ft.className = 'fiche-foot';
         ft.innerHTML = '<span class="fb">LN_EDUCATION</span><span>Cours à domicile et Cours en Ligne &nbsp; 78 375 14 87</span><span>www.lneducation.sn</span>';
@@ -6169,6 +6192,32 @@ const CHAT_API_URL = 'https://lneducation-chat.mamadou-lamine-ndao.workers.dev';
       : "L'assistant **lneducation.chat** sera bientôt disponible. Reviens très vite !", false, null, true);
     chips.style.display = '';
   }
+  const STOP=new Set('le la les un une des de du d l a au aux et ou en dans sur sous pour par avec sans ce cet cette ces mon ma mes ton ta tes son sa ses je tu il elle on nous vous ils elles me moi toi te se qui que quoi dont est sont etre avoir ai as ont fais fait faire donne donner donnes montre montrer affiche afficher veux voudrais voulez peux peut peut pouvez cherche chercher trouve trouver besoin svp stp merci bonjour salut exercice exercices sujet sujets enonce enonces corrige corriges correction corrections lien liens telecharger telechargement document documents tous toutes tout aussi plus autres autre ainsi'.split(' '));
+  function findCatalogue(text){
+    const L=window.LNdocs; if(!L||typeof documents==='undefined') return [];
+    const idx=L.build(); const has=(it,t)=>(' '+it.all).indexOf(' '+t)>=0, hast=(it,t)=>(' '+it.title).indexOf(' '+t)>=0;
+    const toks=[...new Set(L.norm(text).split(' ').filter(Boolean).map(L.expand).join(' ').split(' ').filter(t=>t&&!STOP.has(t)&&(t.length>1)))];
+    const sig=toks.filter(t=>idx.some(it=>has(it,t)));
+    if(!sig.length) return [];
+    const years=sig.filter(t=>/^(19|20)\d\d$/.test(t));
+    const res=[];
+    for(const it of idx){
+      let m=0,tb=0; for(const t of sig){ if(has(it,t)){ m++; if(hast(it,t)) tb++; } }
+      if(!m) continue;
+      if(years.length && !years.every(y=>has(it,y))) continue;
+      res.push({it,m,tb});
+    }
+    if(!res.length) return [];
+    const best=Math.max(...res.map(r=>r.m));
+    let need=best; if(res.filter(r=>r.m>=best).length<3) need=Math.max(1,Math.min(best-1,Math.ceil(sig.length*0.6)));
+    return res.filter(r=>r.m>=need).sort((a,b)=>b.m-a.m||b.tb-a.tb).slice(0,8).map(r=>r.it.d);
+  }
+  function catalogueFor(text){
+    let r=findCatalogue(text);
+    if(!r.length){ const prev=history.slice(0,-1).reverse().find(h=>h.role==='user'); if(prev && /^(corrig|et le corrig|la correction|donne le corrig|resous|r[ée]sous|le suivant|les autres|autres)/i.test(text.trim())) r=findCatalogue(prev.content); }
+    return r;
+  }
+  const absUrl=u=>/^https?:/.test(u)?u:(location.origin+'/'+u.replace(/^\//,''));
   async function submit(text){
     text = (text || '').trim();
     if(!text || busy) return;
@@ -6179,13 +6228,14 @@ const CHAT_API_URL = 'https://lneducation-chat.mamadou-lamine-ndao.workers.dev';
     chips.style.display = 'none';
     addUser(text); input.value = ''; input.style.height = 'auto';
     history.push({ role:'user', content:text }); typing(true);
-    const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 60000);
+    const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 100000);
+    const found = catalogueFor(text);
     try{
-      const r = await fetch(CHAT_API_URL, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ messages: history.slice(-14), context:{ niveau: selN.value, serie: selS.value, mode: selM.value } }), signal: ctrl.signal });
+      const r = await fetch(CHAT_API_URL, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ messages: history.slice(-14), catalogue: found.map(d => ({ t:d.title, u:docUrl(d.file), c:d.correction?docUrl(d.correction):'', cat:(window.LNdocs&&window.LNdocs.cat[d.category])||d.category||'', l:d.level||'', s:d.series||d.filiere||'', m:d.subject||'' })).map(x => ({ ...x, u:absUrl(x.u), c:x.c?absUrl(x.c):'' })), context:{ niveau: selN.value, serie: selS.value, mode: selM.value } }), signal: ctrl.signal });
       const data = await r.json().catch(() => ({}));
       typing(false);
       if(!r.ok || !data.reply){ history.pop(); addBot(data.error || "Une erreur est survenue. Réessaie dans un instant.", true); }
-      else { history.push({ role:'assistant', content:data.reply }); addBot(data.reply, false, data.sources); }
+      else { history.push({ role:'assistant', content:data.reply }); addBot(data.reply, false, data.sources, false, /exercice|sujet|bac|bfem|\btd\b|devoir|composition|annale|corrig|document|t[ée]l[ée]charg|concours|r[ée]sum[ée]|[ée]preuve|fiche/i.test(text) ? found : []); }
     }catch(e){
       typing(false); history.pop();
       addBot(e.name === 'AbortError' ? "La réponse a pris trop de temps. Réessaie avec une demande plus courte." : "Connexion impossible. Vérifie ta connexion Internet et réessaie.", true);
