@@ -6,6 +6,8 @@
 <title>LN_Education — Annales, cours et livres pour réussir ton examen</title>
 <meta name="description" content="LN_Education : annales corrigées, cours particuliers en ligne et à domicile, du CEM (6e) au Baccalauréat, à Dakar et partout au Sénégal. Livres de mathématiques, physique-chimie et SVT.">
 <meta name="keywords" content="LN Education, LN_Education, cours particuliers Sénégal, annales BFEM, annales Bac Sénégal, cours en ligne Sénégal, cours à domicile Dakar, livres mathématiques Sénégal, Terminale S2, professeur particulier Sénégal">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://gc.zgo.at https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https:; connect-src 'self' https://lneducation-chat.mamadou-lamine-ndao.workers.dev https://*.goatcounter.com https://gc.zgo.at https://lamine-ndao.github.io https://cdn.jsdelivr.net; frame-src https://challenges.cloudflare.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://lneducation.sn/">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0D336C">
@@ -115,6 +117,7 @@
   .dd-list li:not(.dd-go){ cursor:pointer !important; }
 
 
+  .ext{ color:var(--ink-soft); font-size:.72rem; font-weight:600; }
   .dl-box{ margin:10px 14px 4px; border:1.5px dashed var(--gold); border-radius:12px; background:#fffdf5; padding:10px 12px; position:relative; z-index:1; }
   .dl-h{ font-family:'Fraunces',serif; font-weight:700; color:var(--ink); font-size:.95rem; margin-bottom:6px; }
   .dl-row{ display:flex; align-items:center; gap:8px; padding:6px 0; border-top:1px solid var(--line); flex-wrap:wrap; }
@@ -1046,7 +1049,7 @@
       </form>
     </div>
     <div class="chat-foot">
-      <span>L'IA peut se tromper : vérifie les résultats importants avec ton cours ou ton professeur.</span>
+      <span>Assistant limité aux programmes sénégalais (primaire, collège, lycée) et aux concours. L'IA peut se tromper : vérifie avec ton cours ou ton professeur.</span>
       <button type="button" id="chatReset">Nouvelle conversation</button>
     </div>
   </div>
@@ -6151,6 +6154,7 @@ const STATS_CODE = 'lneducation';
   route(); window.addEventListener('hashchange',route);
 })();
 const CHAT_API_URL = 'https://lneducation-chat.mamadou-lamine-ndao.workers.dev';
+const TURNSTILE_SITEKEY = ''; // clé de site Cloudflare Turnstile (anti-robots) : colle-la ici entre les guillemets
 (function(){
   const log = document.getElementById('chatLog');
   if(!log) return;
@@ -6171,7 +6175,7 @@ const CHAT_API_URL = 'https://lneducation-chat.mamadou-lamine-ndao.workers.dev';
     const lines = t.split('\n'); let out = '', list = null;
     const close = () => { if(list){ out += '</' + list + '>'; list = null; } };
     const okUrl = u => /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(u);
-    const inl = s => s.replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g, (m, t, u) => okUrl(u.replace(/&amp;/g,'&')) ? '<a href="' + u + '" target="_blank" rel="noopener noreferrer nofollow">' + t + '</a>' : t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*(?!\s)([^*\n]+?)\*/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
+    const inl = s => s.replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g, (m, t, u) => okUrl(u.replace(/&amp;/g,'&')) ? '<a href="' + u + '" target="_blank" rel="noopener noreferrer nofollow">' + t + '</a>' + ((h => /(^|\.)(lneducation\.sn|lamine-ndao\.github\.io)$/.test(h) ? '' : ' <small class="ext">(site externe : ' + h + ')</small>')((u.replace(/&amp;/g,'&').match(/^https:\/\/([^\/?#:]+)/) || [])[1] || '')) : t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*(?!\s)([^*\n]+?)\*/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
     for(const ln of lines){
       let m;
       if((m = /^\s{0,3}&gt;\s?(.*)$/.exec(ln))){ close(); out += '<blockquote><p>' + inl(m[1]) + '</p></blockquote>'; }
@@ -6307,6 +6311,20 @@ const CHAT_API_URL = 'https://lneducation-chat.mamadou-lamine-ndao.workers.dev';
     return r;
   }
   const absUrl=u=>/^https?:/.test(u)?u:(location.origin+'/'+u.replace(/^\//,''));
+  let tsId = null, tsToken = '';
+  function initTs(){
+    if(!TURNSTILE_SITEKEY || tsId !== null) return; tsId = -1;
+    const sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async = true;
+    sc.onload = () => { const box = document.createElement('div'); box.style.cssText = 'position:fixed;right:10px;bottom:84px;z-index:80'; document.body.appendChild(box);
+      tsId = window.turnstile.render(box, { sitekey: TURNSTILE_SITEKEY, callback: t => { tsToken = t; }, 'expired-callback': () => { tsToken = ''; }, 'error-callback': () => { tsToken = ''; } }); };
+    document.head.appendChild(sc);
+  }
+  async function tsGet(){
+    if(!TURNSTILE_SITEKEY) return ''; initTs();
+    for(let i = 0; i < 100 && !tsToken; i++) await new Promise(r => setTimeout(r, 100));
+    const t = tsToken; tsToken = ''; try{ window.turnstile.reset(tsId); }catch(e){}
+    return t;
+  }
   async function submit(text){
     text = (text || '').trim();
     if(!text || busy) return;
@@ -6320,10 +6338,12 @@ const CHAT_API_URL = 'https://lneducation-chat.mamadou-lamine-ndao.workers.dev';
     const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 100000);
     const found = catalogueFor(text);
     try{
-      const r = await fetch(CHAT_API_URL, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ messages: history.slice(-14), catalogue: found.map(d => ({ t:d.title, u:docUrl(d.file), c:d.correction?docUrl(d.correction):'', cat:(window.LNdocs&&window.LNdocs.cat[d.category])||d.category||'', l:d.level||'', s:d.series||d.filiere||'', m:d.subject||'' })).map(x => ({ ...x, u:absUrl(x.u), c:x.c?absUrl(x.c):'' })), context:{ niveau: selN.value, serie: selS.value, mode: selM.value } }), signal: ctrl.signal });
+      const tsTok = await tsGet();
+      const r = await fetch(CHAT_API_URL, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ ts: tsTok, messages: history.slice(-8), catalogue: found.map(d => ({ t:d.title, u:docUrl(d.file), c:d.correction?docUrl(d.correction):'', cat:(window.LNdocs&&window.LNdocs.cat[d.category])||d.category||'', l:d.level||'', s:d.series||d.filiere||'', m:d.subject||'' })).map(x => ({ ...x, u:absUrl(x.u), c:x.c?absUrl(x.c):'' })), context:{ niveau: selN.value, serie: selS.value, mode: selM.value } }), signal: ctrl.signal });
       const data = await r.json().catch(() => ({}));
       typing(false);
       if(!r.ok || !data.reply){ history.pop(); addBot(data.error || "Une erreur est survenue. Réessaie dans un instant.", true); }
+      else if(data.blocked){ history.pop(); addBot(data.reply, false, [], false, []); }
       else { history.push({ role:'assistant', content:data.reply }); addBot(data.reply, false, data.sources, false, /exercice|sujet|bac|bfem|\btd\b|devoir|composition|annale|corrig|document|t[ée]l[ée]charg|concours|r[ée]sum[ée]|[ée]preuve|fiche/i.test(text) ? found : []); }
     }catch(e){
       typing(false); history.pop();
@@ -6335,7 +6355,7 @@ const CHAT_API_URL = 'https://lneducation-chat.mamadou-lamine-ndao.workers.dev';
   input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 130) + 'px'; });
   chips.querySelectorAll('button').forEach(b => b.addEventListener('click', () => submit(b.textContent)));
   document.getElementById('chatReset').addEventListener('click', () => { history = []; count = 0; welcome(); });
-  document.querySelectorAll('[data-page="chat"]').forEach(b => b.addEventListener('click', () => { if(CHAT_API_URL) loadKatex(() => {}); }));
+  document.querySelectorAll('[data-page="chat"]').forEach(b => b.addEventListener('click', () => { if(CHAT_API_URL){ loadKatex(() => {}); initTs(); } }));
   if(!CHAT_API_URL){ send.disabled = true; input.disabled = true; chips.style.display = 'none'; }
   welcome();
 })();
