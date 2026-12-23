@@ -768,6 +768,23 @@
   .chat-form textarea:focus{ outline:2px solid var(--gold-soft); border-color:var(--gold); }
   .chat-form button{ font:inherit; font-weight:700; padding:11px 18px; border:0; border-radius:12px; background:var(--ink); color:#fff; cursor:pointer; }
   .chat-form button:disabled{ opacity:.5; cursor:not-allowed; }
+  .chat-form .att-btn{ padding:0; width:44px; height:44px; flex:0 0 44px; display:inline-flex; align-items:center; justify-content:center; background:#fff; color:var(--ink); border:1px solid var(--line); }
+  .chat-form .att-btn:hover{ background:var(--gold-soft); border-color:var(--gold); }
+  .chat-form .att-btn svg{ width:22px; height:22px; }
+  .chat-form .att-cam{ display:none; }
+  @media (max-width:560px){ .chat-form{ flex-wrap:wrap; } .chat-form textarea{ order:1; flex:1 1 100%; } .chat-form .att-btn{ order:2; width:42px; height:42px; flex:0 0 42px; } .chat-form #chatSend{ order:3; margin-left:auto; } }
+  @media (pointer:coarse){ .chat-form .att-cam{ display:inline-flex; } }
+  .att-strip{ display:none; flex-wrap:wrap; gap:8px; padding:10px 14px 0; background:#fff; }
+  .att-strip.on{ display:flex; }
+  .att-item{ position:relative; width:64px; height:64px; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--paper-deep); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:var(--ink); text-align:center; }
+  .att-item img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .att-item.pdf{ width:auto; min-width:120px; padding:0 30px 0 10px; justify-content:flex-start; gap:6px; }
+  .att-item .att-x{ position:absolute; top:2px; right:2px; width:20px; height:20px; padding:0; border-radius:50%; background:rgba(0,0,0,.65); color:#fff; font-size:13px; line-height:1; display:flex; align-items:center; justify-content:center; }
+  .att-hint{ padding:6px 14px 0; background:#fff; font-size:12px; color:var(--ink-soft); }
+  .chat-msg.user .u-imgs{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
+  .chat-msg.user .u-imgs img{ width:96px; height:96px; object-fit:cover; border-radius:8px; border:1px solid rgba(255,255,255,.35); }
+  .chat-msg.user .u-pdf{ display:inline-block; padding:4px 10px; border-radius:8px; background:rgba(255,255,255,.18); font-size:13px; margin-bottom:6px; }
+  .chat-box.drag{ outline:3px dashed var(--gold); outline-offset:-6px; }
   .chat-foot{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px; font-size:12px; color:var(--ink-soft); }
   .chat-foot button{ font:inherit; font-size:12px; background:none; border:1px solid var(--line); border-radius:8px; padding:5px 10px; cursor:pointer; color:var(--ink-soft); }
   .chat-foot button:hover{ background:var(--ink); color:#fff; }
@@ -1043,8 +1060,14 @@
         <button type="button">Un sujet type du concours d'entrée à l'ENSAE</button>
         <button type="button">Explique-moi la méthode de la dissertation</button>
       </div>
+      <div class="att-strip" id="attStrip" aria-live="polite"></div>
+      <div class="att-hint" id="attHint" hidden>Photo ou PDF d'un exercice du programme sénégalais : l'assistant lit l'énoncé et le résout.</div>
       <form class="chat-form" id="chatForm">
-        <textarea id="chatInput" rows="1" maxlength="2000" placeholder="Écris ta demande…"></textarea>
+        <button type="button" class="att-btn" id="attBtn" title="Joindre une photo ou un PDF d'exercice" aria-label="Joindre une photo ou un PDF d'exercice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21 11.5-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3"/></svg></button>
+        <button type="button" class="att-btn att-cam" id="camBtn" title="Prendre une photo de l'exercice" aria-label="Prendre une photo de l'exercice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.4"/></svg></button>
+        <input type="file" id="attFile" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf" multiple hidden>
+        <input type="file" id="camFile" accept="image/*" capture="environment" hidden>
+        <textarea id="chatInput" rows="1" maxlength="2000" placeholder="Écris ta demande ou joins la photo de ton exercice…"></textarea>
         <button type="submit" id="chatSend">Envoyer</button>
       </form>
     </div>
@@ -6206,7 +6229,19 @@ const TURNSTILE_SITEKEY = ''; // clé de site Cloudflare Turnstile (anti-robots)
     loadKatex(ok => { if(ok && window.renderMathInElement){ try{ window.renderMathInElement(el, { delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}], throwOnError:false }); }catch(e){} } });
   }
   function scroll(){ log.scrollTop = log.scrollHeight; }
-  function addUser(t){ const d = document.createElement('div'); d.className = 'chat-msg user'; d.textContent = t; log.appendChild(d); scroll(); }
+  function addUser(t, atts){
+    const d = document.createElement('div'); d.className = 'chat-msg user';
+    if(atts && atts.length){
+      const w = document.createElement('div'); w.className = 'u-imgs';
+      atts.forEach(a => {
+        if(a.kind === 'img'){ const im = document.createElement('img'); im.src = 'data:image/jpeg;base64,' + a.d; im.alt = 'Photo jointe'; w.appendChild(im); }
+        else { const p = document.createElement('span'); p.className = 'u-pdf'; p.textContent = 'PDF : ' + a.name; w.appendChild(p); }
+      });
+      d.appendChild(w);
+    }
+    if(t){ const tx = document.createElement('div'); tx.textContent = t; d.appendChild(tx); }
+    log.appendChild(d); scroll();
+  }
   const SIGN = '\n\n— LN_Education · Cours à domicile et en ligne : 78 375 14 87 · www.lneducation.sn · Assistant IA : lneducation.chat';
   function addBot(t, isErr, sources, plain, docs){
     const d = document.createElement('div'); d.className = 'chat-msg bot' + (isErr ? ' err' : '') + ((isErr || plain) ? '' : ' fiche');
@@ -6281,7 +6316,7 @@ const TURNSTILE_SITEKEY = ''; // clé de site Cloudflare Turnstile (anti-robots)
   function welcome(){
     log.innerHTML = '';
     addBot(CHAT_API_URL
-      ? "Bonjour ! Je suis **lneducation.chat**, l'assistant de LN_Education.\n\nJe peux créer des **exercices avec corrigé**, des **quiz**, des **sujets de concours** (ENSAE, ESP, EMS, FASTEF, ENA, concours internationaux…) et répondre à des questions de **culture générale**, pour tous les niveaux et toutes les séries.\n\nChoisis ton niveau ci-dessus (facultatif) puis écris ta demande."
+      ? "Bonjour ! Je suis **lneducation.chat**, l'assistant de LN_Education.\n\nJe peux **lire la photo ou le PDF d'un exercice** (bouton trombone ou appareil photo) et le résoudre selon le programme sénégalais. Je peux aussi créer des **exercices avec corrigé**, des **quiz**, des **sujets de concours** (ENSAE, ESP, EMS, FASTEF, ENA, concours internationaux…) et répondre à des questions de **culture générale**, pour tous les niveaux et toutes les séries.\n\nChoisis ton niveau ci-dessus (facultatif) puis écris ta demande."
       : "L'assistant **lneducation.chat** sera bientôt disponible. Reviens très vite !", false, null, true);
     chips.style.display = '';
   }
@@ -6325,38 +6360,120 @@ const TURNSTILE_SITEKEY = ''; // clé de site Cloudflare Turnstile (anti-robots)
     const t = tsToken; tsToken = ''; try{ window.turnstile.reset(tsId); }catch(e){}
     return t;
   }
+
+  // ---- Pièces jointes : photos (réduites ici avant l'envoi) ou un PDF
+  const attBtn = document.getElementById('attBtn'), camBtn = document.getElementById('camBtn'), attFile = document.getElementById('attFile'), camFile = document.getElementById('camFile');
+  const strip = document.getElementById('attStrip'), hint = document.getElementById('attHint'), box = log.parentNode;
+  const MAX_IMGS = 3, MAX_PDF_BYTES = 3000000, MAX_PDF_PAGES = 12, MAX_ATT_SESSION = 15;
+  let pend = [], proc = 0, attCount = 0;
+  const ASK_DEFAULT = "Lis cet énoncé et résous l'exercice en suivant le programme sénégalais.";
+  function renderStrip(){
+    strip.innerHTML = ''; strip.classList.toggle('on', pend.length > 0); hint.hidden = !pend.length;
+    pend.forEach((a, i) => {
+      const d = document.createElement('div'); d.className = 'att-item' + (a.kind === 'pdf' ? ' pdf' : '');
+      if(a.kind === 'img'){ const im = document.createElement('img'); im.src = 'data:image/jpeg;base64,' + a.d; im.alt = 'Photo ' + (i + 1); d.appendChild(im); }
+      else { d.appendChild(document.createTextNode('PDF · ' + a.name.slice(0, 18) + ' (' + Math.max(1, Math.round(a.size / 1024)) + ' Ko)')); }
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'att-x'; x.setAttribute('aria-label', 'Retirer'); x.textContent = '×';
+      x.addEventListener('click', () => { pend.splice(i, 1); renderStrip(); });
+      d.appendChild(x); strip.appendChild(d);
+    });
+  }
+  function loadBitmap(file){
+    return new Promise((res, rej) => {
+      const viaImg = () => { const r = new FileReader(); r.onerror = () => rej(new Error('lecture')); r.onload = () => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('format')); im.src = r.result; }; r.readAsDataURL(file); };
+      if(window.createImageBitmap){ createImageBitmap(file, { imageOrientation:'from-image' }).then(res, viaImg); } else viaImg();
+    });
+  }
+  async function imgToJpeg(file){
+    const bm = await loadBitmap(file);
+    const w0 = bm.width || bm.naturalWidth, h0 = bm.height || bm.naturalHeight;
+    if(!w0 || !h0) throw new Error('format');
+    let max = 1800;
+    for(let k = 0; k < 4; k++){
+      const f = Math.min(1, max / Math.max(w0, h0)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(w0 * f)); c.height = Math.max(1, Math.round(h0 * f));
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bm, 0, 0, c.width, c.height);
+      const b64 = c.toDataURL('image/jpeg', [0.85, 0.78, 0.7, 0.6][k]).split(',')[1];
+      if(b64.length <= 1500000) return b64;
+      max = Math.round(max * 0.8);
+    }
+    throw new Error('lourd');
+  }
+  async function readPdf(file){
+    if(file.size > MAX_PDF_BYTES) throw new Error('PDF trop lourd (3 Mo maximum). Envoie seulement les pages de l\'exercice.');
+    const u8 = new Uint8Array(await file.arrayBuffer());
+    if(String.fromCharCode(u8[0], u8[1], u8[2], u8[3], u8[4]) !== '%PDF-') throw new Error('Ce fichier n\'est pas un PDF valide.');
+    let bin = ''; for(let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    const pages = (bin.match(/\/Type\s*\/Page(?![s\w])/g) || []).length;
+    if(pages > MAX_PDF_PAGES) throw new Error('PDF trop long (' + MAX_PDF_PAGES + ' pages maximum). Envoie seulement les pages utiles.');
+    return btoa(bin);
+  }
+  async function addFiles(list){
+    const files = Array.from(list || []); if(!files.length) return;
+    proc++; send.disabled = true;
+    try{
+      for(const f of files){
+        const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+        const isImg = /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name);
+        if(!isPdf && !isImg){ addBot('Format non pris en charge. Envoie une photo (JPG, PNG) ou un PDF.', true); continue; }
+        if(attCount + pend.length >= MAX_ATT_SESSION){ addBot('Tu as atteint la limite de photos/PDF de cette session. Recharge la page pour continuer.', true); break; }
+        if(isPdf){
+          if(pend.length){ addBot('Envoie soit un seul PDF, soit des photos (pas les deux ensemble).', true); continue; }
+          try{ pend.push({ kind:'pdf', d: await readPdf(f), name: f.name, size: f.size }); }catch(e){ addBot(e.message || 'PDF illisible.', true); }
+        } else {
+          if(pend.some(a => a.kind === 'pdf')){ addBot('Envoie soit un seul PDF, soit des photos (pas les deux ensemble).', true); continue; }
+          if(pend.length >= MAX_IMGS){ addBot('Trois photos au maximum par message.', true); continue; }
+          try{ pend.push({ kind:'img', d: await imgToJpeg(f), name: f.name, size: f.size }); }
+          catch(e){ addBot(/lourd/.test(e.message) ? 'Image trop lourde. Reprends la photo un peu plus loin.' : 'Impossible de lire cette image (format HEIC ou fichier abîmé). Utilise le bouton appareil photo ou une photo JPG/PNG.', true); }
+        }
+        renderStrip();
+      }
+    } finally { proc--; if(!busy && !proc) send.disabled = false; }
+    renderStrip();
+  }
+  attBtn.addEventListener('click', () => attFile.click());
+  camBtn.addEventListener('click', () => camFile.click());
+  [attFile, camFile].forEach(el => el.addEventListener('change', () => { const l = Array.from(el.files || []); el.value = ''; addFiles(l); }));
+  input.addEventListener('paste', e => { const fs = Array.from((e.clipboardData && e.clipboardData.files) || []).filter(f => /^image\//.test(f.type)); if(fs.length){ e.preventDefault(); addFiles(fs); } });
+  ['dragenter','dragover'].forEach(ev => box.addEventListener(ev, e => { if(e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')){ e.preventDefault(); box.classList.add('drag'); } }));
+  ['dragleave','drop'].forEach(ev => box.addEventListener(ev, e => { box.classList.remove('drag'); }));
+  box.addEventListener('drop', e => { if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length){ e.preventDefault(); addFiles(e.dataTransfer.files); } });
   async function submit(text){
     text = (text || '').trim();
-    if(!text || busy) return;
+    const atts = pend.slice();
+    if((!text && !atts.length) || busy || proc) return;
     if(!CHAT_API_URL){ return; }
     if(Date.now() - lastSend < 1500) return;
     if(count >= MAX_PER_SESSION){ addBot("Tu as atteint la limite de messages de cette session. Recharge la page pour continuer.", true); return; }
     busy = true; send.disabled = true; lastSend = Date.now(); count++;
     chips.style.display = 'none';
-    addUser(text); input.value = ''; input.style.height = 'auto';
-    history.push({ role:'user', content:text }); typing(true);
+    const sendText = text || ASK_DEFAULT;
+    addUser(text, atts); input.value = ''; input.style.height = 'auto';
+    if(atts.length){ attCount += atts.length; pend = []; renderStrip(); }
+    const restore = () => { if(atts.length && !pend.length){ attCount -= atts.length; pend = atts; renderStrip(); } };
+    history.push({ role:'user', content:sendText }); typing(true);
     const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 100000);
-    const found = catalogueFor(text);
+    const found = atts.length ? [] : catalogueFor(text);
     try{
       const tsTok = await tsGet();
-      const r = await fetch(CHAT_API_URL, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ ts: tsTok, messages: history.slice(-8), catalogue: found.map(d => ({ t:d.title, u:docUrl(d.file), c:d.correction?docUrl(d.correction):'', cat:(window.LNdocs&&window.LNdocs.cat[d.category])||d.category||'', l:d.level||'', s:d.series||d.filiere||'', m:d.subject||'' })).map(x => ({ ...x, u:absUrl(x.u), c:x.c?absUrl(x.c):'' })), context:{ niveau: selN.value, serie: selS.value, mode: selM.value } }), signal: ctrl.signal });
+      const r = await fetch(CHAT_API_URL, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ ts: tsTok, messages: history.slice(-8), ...(atts.length ? { attachments: atts.map(a => ({ d: a.d })) } : {}), catalogue: found.map(d => ({ t:d.title, u:docUrl(d.file), c:d.correction?docUrl(d.correction):'', cat:(window.LNdocs&&window.LNdocs.cat[d.category])||d.category||'', l:d.level||'', s:d.series||d.filiere||'', m:d.subject||'' })).map(x => ({ ...x, u:absUrl(x.u), c:x.c?absUrl(x.c):'' })), context:{ niveau: selN.value, serie: selS.value, mode: selM.value } }), signal: ctrl.signal });
       const data = await r.json().catch(() => ({}));
       typing(false);
-      if(!r.ok || !data.reply){ history.pop(); addBot(data.error || "Une erreur est survenue. Réessaie dans un instant.", true); }
+      if(!r.ok || !data.reply){ history.pop(); restore(); addBot(data.error || "Une erreur est survenue. Réessaie dans un instant.", true); }
       else if(data.blocked){ history.pop(); addBot(data.reply, false, [], false, []); }
       else { history.push({ role:'assistant', content:data.reply }); addBot(data.reply, false, data.sources, false, /exercice|sujet|bac|bfem|\btd\b|devoir|composition|annale|corrig|document|t[ée]l[ée]charg|concours|r[ée]sum[ée]|[ée]preuve|fiche/i.test(text) ? found : []); }
     }catch(e){
-      typing(false); history.pop();
+      typing(false); history.pop(); restore();
       addBot(e.name === 'AbortError' ? "La réponse a pris trop de temps. Réessaie avec une demande plus courte." : "Connexion impossible. Vérifie ta connexion Internet et réessaie.", true);
-    }finally{ clearTimeout(to); busy = false; send.disabled = false; input.focus(); }
+    }finally{ clearTimeout(to); busy = false; if(!proc) send.disabled = false; input.focus(); }
   }
   form.addEventListener('submit', e => { e.preventDefault(); submit(input.value); });
   input.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); submit(input.value); } });
   input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 130) + 'px'; });
   chips.querySelectorAll('button').forEach(b => b.addEventListener('click', () => submit(b.textContent)));
-  document.getElementById('chatReset').addEventListener('click', () => { history = []; count = 0; welcome(); });
+  document.getElementById('chatReset').addEventListener('click', () => { history = []; count = 0; attCount = 0; pend = []; renderStrip(); welcome(); });
   document.querySelectorAll('[data-page="chat"]').forEach(b => b.addEventListener('click', () => { if(CHAT_API_URL){ loadKatex(() => {}); initTs(); } }));
-  if(!CHAT_API_URL){ send.disabled = true; input.disabled = true; chips.style.display = 'none'; }
+  if(!CHAT_API_URL){ send.disabled = true; input.disabled = true; attBtn.disabled = true; camBtn.disabled = true; chips.style.display = 'none'; }
   welcome();
 })();
 
